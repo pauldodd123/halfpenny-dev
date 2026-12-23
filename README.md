@@ -1,11 +1,11 @@
 # halfpenny.dev
 
-The studio site. One static page, plain HTML and CSS, no build step. Designed to be edited by hand and served from GitHub Pages.
+The studio site. One static page, plain HTML, CSS and JavaScript, no build step. Designed to be edited by hand and served from GitHub Pages.
 
 ## Stack
 
 - **HTML5 / CSS3** — no framework, no build step
-- **Fonts**: Playfair Display + Inter, from Google Fonts (CDN)
+- **Fonts** — self-hosted subsets of Playfair Display and Inter. The licence files are in `assets/`.
 - **Hosting**: GitHub Pages
 - **DNS**: IONOS (apex `halfpenny.dev` + `www.halfpenny.dev` aliased to GitHub Pages)
 
@@ -13,14 +13,11 @@ The studio site. One static page, plain HTML and CSS, no build step. Designed to
 
 ```
 halfpenny-site/
-├── index.html        ← the page
-├── styles.css        ← all styling
-├── CNAME             ← tells GitHub Pages which domain to serve
-├── assets/
-│   ├── logo.svg              ← full wordmark (dark text, copper accent)
-│   ├── logo-white.svg        ← wordmark for dark backgrounds
-│   ├── logo-mark.svg         ← just the halfpenny coin
-│   └── og-image.png          ← social share image
+├── index.html        ← page content and metadata
+├── styles.css        ← responsive layout and typography
+├── site.js           ← mobile menu and email copy button
+├── CNAME             ← domain used by GitHub Pages
+├── assets/           ← illustrations, icons, fonts and licences
 └── README.md
 ```
 
@@ -86,16 +83,9 @@ After saving, DNS usually propagates within 15–60 minutes. GitHub Pages will t
 
 ## Editing the site
 
-Everything is in `index.html` and `styles.css`. The structure is commented so you can find:
+Edit the text and links in `index.html`. The main colours and spacing are in `:root` in `styles.css`. Bump the stylesheet query string in `index.html` if you change the CSS.
 
-- **Nav** — the sticky header
-- **Hero** — top section with the headline and stats
-- **Services** — the four cards
-- **About** — dark section with bio
-- **Contact** — the big email link
-- **Footer** — small print
-
-To change copy, edit `index.html`. To change colours, edit the `:root` block at the top of `styles.css` — every colour the site uses is a CSS variable in one place.
+Before publishing, try the menu, section links, expandable service details and email links on a phone and desktop. At 860px and below the mobile menu replaces the main navigation. With JavaScript disabled, the links stay visible and the email link still works.
 
 ## Updating
 
@@ -112,3 +102,4 @@ GitHub Pages redeploys automatically. New version is live in 30–60 seconds.
 ## Future-proofing
 
 If the site grows (case studies, blog, multiple pages), the natural next step is to migrate to **Astro** or **Eleventy** so we can share a layout/header/footer between pages without duplicating HTML. The current code is small enough that this would take an afternoon.
+
